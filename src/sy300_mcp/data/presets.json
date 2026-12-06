@@ -1,0 +1,285 @@
+{
+ "source": "SY-300 Parameter Guide e02, Preset Patch List",
+ "presets": {
+  "P01": {
+   "name": "SY-300 SEQUENCE",
+   "description": "A representative sound of the SY-300 using sequenced phrases."
+  },
+  "P02": {
+   "name": "EXTENSIVE PULSE",
+   "description": "A spacious synth sound."
+  },
+  "P03": {
+   "name": "FAT SAW BRASS",
+   "description": "A heavy synth brass sound."
+  },
+  "P04": {
+   "name": "BIG BASS",
+   "description": "A simple bass sound."
+  },
+  "P05": {
+   "name": "LAYERED ORGAN",
+   "description": "An organ sound."
+  },
+  "P06": {
+   "name": "Gt+Bs+FluteLAYER",
+   "description": "A sound that layers bass on the low register and a flute sound on the high register."
+  },
+  "P07": {
+   "name": "HYPER RHYTHM",
+   "description": "Hyper sound that fuses a rhythm sequence pattern with a synth sound."
+  },
+  "P08": {
+   "name": "GR LEAD:CTL1=Oct",
+   "description": "A GR-300 lead guitar sound."
+  },
+  "P09": {
+   "name": "BLUES HARP",
+   "description": "The sound of a blues harp."
+  },
+  "P10": {
+   "name": "MULTI 5th LEAD",
+   "description": "A lead synth sound that adds an octave-higher pitch."
+  },
+  "P11": {
+   "name": "MAN IN MOTION",
+   "description": "A synth sound with three step sequencers operating."
+  },
+  "P12": {
+   "name": "LORD PURPLE",
+   "description": "A distorted synth sound."
+  },
+  "P13": {
+   "name": "FeedBack CONTROL",
+   "description": "Pressing CTL1 produces feedback sound."
+  },
+  "P14": {
+   "name": "MONO ROOT KING",
+   "description": "A sound distinctive for its irregular sequence pattern."
+  },
+  "P15": {
+   "name": "SYNC SQUARE LEAD",
+   "description": "A lead synth sound using a square wave."
+  },
+  "P16": {
+   "name": "MUSIC MONK",
+   "description": "A lo-fi synth sound."
+  },
+  "P17": {
+   "name": "PULSE BELL",
+   "description": "A transparent bell sound."
+  },
+  "P18": {
+   "name": "THICK CHORD TONE",
+   "description": "A synth sound suitable for playing chords."
+  },
+  "P19": {
+   "name": "SAMPLE & HOLD",
+   "description": "A fantasy-like sound using the LFO\u2019s SAMPLE & HOLD."
+  },
+  "P20": {
+   "name": "PHASED STRINGS",
+   "description": "A synth string sound with a phaser effect applied."
+  },
+  "P21": {
+   "name": "CRAFTWORK",
+   "description": "A sound whose pitch changes rhythmically."
+  },
+  "P22": {
+   "name": "TOUCHY AnalogSYN",
+   "description": "An analog synth sound."
+  },
+  "P23": {
+   "name": "SOFT SINE WAVE",
+   "description": "A simple sine wave sound."
+  },
+  "P24": {
+   "name": "PULSATIN",
+   "description": "A heavily modulated synth bass sound."
+  },
+  "P25": {
+   "name": "DIRTY DUB",
+   "description": "A synth sound with distinctive distortion and filter movement."
+  },
+  "P26": {
+   "name": "OCEAN BLUE",
+   "description": "A modulation sound with a filter applied to the guitar signal."
+  },
+  "P27": {
+   "name": "AN ELEVATION",
+   "description": "A sound with gradually rising pitch."
+  },
+  "P28": {
+   "name": "PWM LEAD",
+   "description": "A PCM waveform lead synth sound."
+  },
+  "P29": {
+   "name": "DRIPSTONE CAVE",
+   "description": "A synth sound whose filter cutoff moves periodically."
+  },
+  "P30": {
+   "name": "ROTARY DRONE",
+   "description": "A synth sound with a rotary effect."
+  },
+  "P31": {
+   "name": "PSYCHEDELIC LEAD",
+   "description": "A fantasy-like sound with clean guitar and synth sound."
+  },
+  "P32": {
+   "name": "FAT PAD",
+   "description": "A thick synth pad sound."
+  },
+  "P33": {
+   "name": "PowerChordHeaven",
+   "description": "A sound with good-feeling pitch modulation."
+  },
+  "P34": {
+   "name": "CHURCH ORGAN",
+   "description": "A church organ sound."
+  },
+  "P35": {
+   "name": "THROAT CHAKRA",
+   "description": "A synth sound with deep reverb."
+  },
+  "P36": {
+   "name": "DROP DAT TRACK",
+   "description": "A heavy and dark synth sound."
+  },
+  "P37": {
+   "name": "LANDAUED",
+   "description": "A sound in which the synth sound rises gradually."
+  },
+  "P38": {
+   "name": "PRESS CTL1:FILTR",
+   "description": "A synth sound in which pressing CTL1 activates the filter."
+  },
+  "P39": {
+   "name": "JAZZ CLEAN PLUS",
+   "description": "A sound that layers guitar and synth strings."
+  },
+  "P40": {
+   "name": "WORD OF MOUTH",
+   "description": "A sound that sets WAVE TYPE to all inputs, and uses FILTER/LFO to apply modulation."
+  },
+  "P41": {
+   "name": "MixolydianDancE",
+   "description": "A strings sound that layers sequence phrases."
+  },
+  "P42": {
+   "name": "MONSTER BASS",
+   "description": "A heavy bass synth sound."
+  },
+  "P43": {
+   "name": "MOTION FILTER",
+   "description": "A sound that layers a SAW waveform in the lower register and a NOISE waveform in the higher register."
+  },
+  "P44": {
+   "name": "JH REINCARNATED",
+   "description": "A rock synth sound that uses a crunch effect to distort the synth sound."
+  },
+  "P45": {
+   "name": "MILD LEAD",
+   "description": "A mild lead synth sound."
+  },
+  "P46": {
+   "name": "EXTRAORGANARY",
+   "description": "A sound that layers clean guitar and synth."
+  },
+  "P47": {
+   "name": "5th DIMENSION",
+   "description": "The layer function is used to sound OSC2 only in the high register."
+  },
+  "P48": {
+   "name": "DARK SQUARE PAD",
+   "description": "A dark pad sound."
+  },
+  "P49": {
+   "name": "SEQ & PAD LAYER",
+   "description": "A spacious pad sound."
+  },
+  "P50": {
+   "name": "PAT\u2019s HERITAGE",
+   "description": "A sound using two types of delay."
+  },
+  "P51": {
+   "name": "HPF SWEEP w/SEQ",
+   "description": "A sound with an alternate space in which two filters are operating simultaneously."
+  },
+  "P52": {
+   "name": "EAT MY NOISE",
+   "description": "A noise sound suitable for leads."
+  },
+  "P53": {
+   "name": "SEQ & EXPLOSION",
+   "description": "An explosive sound."
+  },
+  "P54": {
+   "name": "FAB FILTER",
+   "description": "A bass synth sound with a strong character."
+  },
+  "P55": {
+   "name": "HEAVENLY",
+   "description": "A synth sound with a dynamically operating filter."
+  },
+  "P56": {
+   "name": "SINE BELL & SEQ",
+   "description": "A sound with a beautiful combination of bell sound and a sequence phrase."
+  },
+  "P57": {
+   "name": "DECELERATED",
+   "description": "A synth sound with a mournful tone."
+  },
+  "P58": {
+   "name": "SLICE & SEQUENCE",
+   "description": "A synth sound that combines a slice pattern with a sequence phrase."
+  },
+  "P59": {
+   "name": "HOT LEAD -4",
+   "description": "A thick lead synth sound."
+  },
+  "P60": {
+   "name": "BREATHY WHISTLE",
+   "description": "A whistle sound."
+  },
+  "P61": {
+   "name": "DANCE CHORDS",
+   "description": "A clean synth sound that\u2019s suitable for guitar chording."
+  },
+  "P62": {
+   "name": "BIG FOOT!",
+   "description": "A bass synth sound that sways violently between left and right."
+  },
+  "P63": {
+   "name": "SLICE A CAKE",
+   "description": "A sound that uses the LFO to heavily modulate the FILTER."
+  },
+  "P64": {
+   "name": "LOW WOBBLE",
+   "description": "A sound with a cyclically modulated low-frequency range."
+  },
+  "P65": {
+   "name": "MO\u2019SUGA",
+   "description": "A sound that layers the DETUNE SAW waveform and a noise waveform."
+  },
+  "P66": {
+   "name": "POSTIE ROCK",
+   "description": "Use the CTL1 pedal to switch between a dark bass synth sound and a clean sound."
+  },
+  "P67": {
+   "name": "TRASH TALK",
+   "description": "A sound reminiscent of a talking modulator."
+  },
+  "P68": {
+   "name": "DYNAMIC LEAD +5",
+   "description": "A lead synth sound using a DETUNE SAW waveform."
+  },
+  "P69": {
+   "name": "SORROW LANDS",
+   "description": "A synth sound with a rounded tone."
+  },
+  "P70": {
+   "name": "WALL OF SOUND",
+   "description": "A sound reminiscent of passing through outer space."
+  }
+ }
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sy300-mcp"
+version = "0.1.0"
+description = "Model Context Protocol (MCP) server for the BOSS SY-300 Guitar Synthesizer"
+readme = "README.md"
+license = { text = "MIT" }
+keywords = ["boss", "roland", "sy-300", "guitar synthesizer", "guitar synth", "mcp", "model context protocol", "midi", "sysex"]
+classifiers = ["Operating System :: POSIX :: Linux", "Topic :: Multimedia :: Sound/Audio :: MIDI", "License :: OSI Approved :: MIT License"]
+requires-python = ">=3.10"
+dependencies = ["fastmcp>=4.0.0,<5.0.0", "pydantic>=2.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/cafeTechne/sy300-mcp"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0"]
+
+[project.scripts]
+sy300-mcp = "sy300_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sy300_mcp = ["data/*.json"]
