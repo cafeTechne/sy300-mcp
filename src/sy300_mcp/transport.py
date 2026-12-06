@@ -59,13 +59,22 @@ def is_read_only_message(msg: bytes) -> bool:
     return msg == IDENTITY_REQUEST or (len(msg) > 8 and msg[0] == 0xF0 and msg[1] == 0x41 and msg[7] == RQ1)
 
 
+USB_ROUTING_ADDRESS = bytes([0x30, 0x00, 0x00, 0x01])  # SYSTEMP Common "Usb Audio Routing" (0-3)
+
+
 def write_allowed(msg: bytes) -> tuple[bool, str]:
     """A DT1 the write path may send: Roland, the SY-300's model id, command DT1, and an address
-    inside the temporary patch (20 00 xx xx) or User 1-99 (20 04 .. 23 0F). Never Setup, System or SYSTEMP."""
+    inside the temporary patch (20 00 xx xx) or User 1-99 (20 04 .. 23 0F). Never Setup or System; of SYSTEMP only
+    the one byte "Usb Audio Routing" (30 00 00 01, value 0-3: a run-time setting the unit resets to STANDARD at
+    power-on; RE-SYNTH lets a computer re-amp a dry take through a patch)."""
     if len(msg) < 15 or msg[0] != 0xF0 or msg[1] != 0x41 or msg[-1] != 0xF7:
         return False, "not a Roland SysEx message"
     if bytes(msg[3:7]) != bytes([0, 0, 0, 0x13]) or msg[7] != 0x12:
         return False, "not an SY-300 DT1"
+    if bytes(msg[8:12]) == USB_ROUTING_ADDRESS:
+        if len(msg) == 15 and msg[12] <= 3:
+            return True, ""
+        return False, "Usb Audio Routing takes exactly one byte, 0-3"
     idx = msg[8] * 128 + msg[9]
     if not 0x20 * 128 <= idx <= 0x20 * 128 + 4 * 99 + 3:
         return False, f"address {msg[8]:02X} {msg[9]:02X} .. is outside the patches (20 00 - 23 0F)"

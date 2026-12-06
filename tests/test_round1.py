@@ -61,6 +61,14 @@ def test_write_gate():
     assert not write_allowed(build_dt1(bytes([0, 0, 0, 0x55]), bytes([0x20, 0, 0, 0]), b"\x00"))[0]
 
 
+def test_usb_routing_is_the_only_systemp_write():
+    routing = bytes([0x30, 0x00, 0x00, 0x01])
+    assert write_allowed(build_dt1(MODEL, routing, b"\x02"))[0]                       # RE-SYNTH
+    assert not write_allowed(build_dt1(MODEL, routing, b"\x04"))[0]                   # out of range
+    assert not write_allowed(build_dt1(MODEL, routing, b"\x02\x00"))[0]               # more than the one byte
+    assert not write_allowed(build_dt1(MODEL, bytes([0x30, 0x00, 0x00, 0x00]), b"\x00"))[0]  # SY-300 OFF/ON
+
+
 class FakeUnit:
     def __init__(self, patches):
         self.mem = {}

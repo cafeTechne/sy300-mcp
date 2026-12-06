@@ -167,3 +167,21 @@ def rename_temporary(dev, name: str) -> dict:
     if dev.read(addr, 16) != data:
         raise WriteGateError("read-back of the name differs")
     return {"patch": "temporary", "name": name[:16]}
+
+
+USB_ROUTINGS = ("STANDARD", "MIX", "RE-SYNTH", "DIRECT OFF")
+
+
+def set_usb_routing(dev, routing: str) -> dict:
+    """Set the SY-300's USB audio routing (SYSTEMP, not stored: STANDARD again at power-on) and read it back.
+    RE-SYNTH sends USB audio from the computer into the synth / effect chain instead of the INPUT jack."""
+    from sy300_mcp.transport import USB_ROUTING_ADDRESS
+    r = routing.strip().upper()
+    if r not in USB_ROUTINGS:
+        raise WriteGateError(f"routing {routing!r}: one of {USB_ROUTINGS}")
+    dev.t.write(build_dt1(MODEL_ID, USB_ROUTING_ADDRESS, bytes([USB_ROUTINGS.index(r)]), DEVICE_ID))
+    got = dev.read(USB_ROUTING_ADDRESS, 1)[0]
+    if got != USB_ROUTINGS.index(r):
+        raise WriteGateError(f"Usb Audio Routing reads {got} after writing {r}")
+    return {"usb_audio_routing": r, "verified": True}
+

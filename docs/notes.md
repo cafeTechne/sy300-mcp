@@ -29,7 +29,9 @@ EXP -> 977 DIRECT LEVEL 0 -> 200 (dry guitar blend). Also checked against the sy
 
 - DT1 into the temporary patch is heard at once and read back exactly; it is lost on a patch change.
 - Whole patches stored into User n (block by block, each block read back) persist through a power cycle.
-- The transport refuses any DT1 outside the temporary patch and User 1-99 (no Setup, System or SYSTEMP writes).
+- The transport refuses any DT1 outside the temporary patch and User 1-99 (no Setup or System writes; of SYSTEMP only
+  the one byte Usb Audio Routing, 30 00 00 01, which the unit resets to STANDARD at power-on: `writes.set_usb_routing`
+  sets RE-SYNTH so a computer can re-amp a dry take through a patch).
 
 ## Unit session: signal flow and write tools
 
