@@ -180,7 +180,7 @@ def set_usb_routing(dev, routing: str) -> dict:
     if r not in USB_ROUTINGS:
         raise WriteGateError(f"routing {routing!r}: one of {USB_ROUTINGS}")
     dev.t.write(build_dt1(MODEL_ID, USB_ROUTING_ADDRESS, bytes([USB_ROUTINGS.index(r)]), DEVICE_ID))
-    got = dev.read(USB_ROUTING_ADDRESS, 1)[0]
+    got = dev.read((0x30 << 21) | 0x01, 1)[0]  # the same address, packed for device.read
     if got != USB_ROUTINGS.index(r):
         raise WriteGateError(f"Usb Audio Routing reads {got} after writing {r}")
     return {"usb_audio_routing": r, "verified": True}
