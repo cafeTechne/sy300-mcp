@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from sy300_mcp.memory_map import (PATCH_BLOCKS, add7, assign_target, block_address, patch_base, target_number)
 from sy300_mcp.roland import build_dt1, to_bytes4
-from sy300_mcp.writes import DEVICE_ID, DT1_CHUNK, MODEL_ID, WriteGateError, edit_raw, empty_patch, encode
+from sy300_mcp.writes import DEVICE_ID, MODEL_ID, WriteGateError, chunks, edit_raw, empty_patch, encode
 
 BLOCK_ORDER = ["Common", "Synth/Fx Chain", "OSC Common", "OSC1", "OSC2", "OSC3", "FX1", "FX2", "FX3", "FX4"]
 
@@ -82,8 +82,8 @@ def write_temporary(dev, raw: dict[str, bytes]) -> list[str]:
         if b is None or cur.get(label) == b:
             continue
         start = block_address(base, third)
-        for off in range(0, len(b), DT1_CHUNK):
-            dev.t.write(build_dt1(MODEL_ID, to_bytes4(add7(start, off)), b[off:off + DT1_CHUNK], DEVICE_ID))
+        for off, n in chunks(label, len(b)):
+            dev.t.write(build_dt1(MODEL_ID, to_bytes4(add7(start, off)), b[off:off + n], DEVICE_ID))
         if dev.read(start, len(b)) != b:
             raise WriteGateError(f"temporary {label}: read-back differs")
         written.append(label)

@@ -18,6 +18,27 @@ DEVICE_ID = 0x10
 DT1_CHUNK = 64
 
 
+def chunks(label: str, length: int, limit: int = DT1_CHUNK) -> list[tuple[int, int]]:
+    """(offset, size) pieces of a block for DT1, at most `limit` bytes each and never splitting a parameter: the
+    unit ignores a multi-byte parameter written in two messages (CTL1 Assign Target Max 3 at bytes 62-65 was lost at
+    the 64-byte boundary, 2026-12-07)."""
+    from sy300_mcp.memory_map import PATCH_BLOCKS, sections
+    sec = [s for lab, s, _ in PATCH_BLOCKS if lab == label]
+    cuts = set()
+    if sec:
+        for p in sections()[sec[0]]:
+            for k in range(p["offset"] + 1, p["offset"] + p["size"]):
+                cuts.add(k)  # positions inside a parameter: no chunk may start there
+    out, off = [], 0
+    while off < length:
+        end = min(length, off + limit)
+        while end < length and end in cuts and end > off + 1:
+            end -= 1
+        out.append((off, end - off))
+        off = end
+    return out
+
+
 class WriteGateError(RuntimeError):
     pass
 
@@ -112,8 +133,8 @@ def store_patch(dev, patch: int, blocks: dict[str, bytes], confirm: str = "") ->
         if b is None or current.get(label) == b:
             continue
         start = block_address(base, third)
-        for off in range(0, len(b), DT1_CHUNK):
-            dev.t.write(build_dt1(MODEL_ID, to_bytes4(add7(start, off)), b[off:off + DT1_CHUNK], DEVICE_ID))
+        for off, n in chunks(label, len(b)):
+            dev.t.write(build_dt1(MODEL_ID, to_bytes4(add7(start, off)), b[off:off + n], DEVICE_ID))
         if dev.read(start, len(b)) != b:
             raise WriteGateError(f"U{patch:02d} {label}: read-back differs after writing")
         written.append(label)

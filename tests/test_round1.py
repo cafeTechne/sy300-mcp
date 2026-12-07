@@ -140,3 +140,16 @@ def test_explain_names_assign_targets():
     from sy300_mcp.explain import explain
     text = "\n".join(explain(decode_raw(raw()))["summary"])
     assert "EXP assign 1 (patch): Common Direct Level 0 -> 200" in text
+
+
+def test_dt1_chunks_never_split_a_parameter():
+    from sy300_mcp.memory_map import PATCH_BLOCKS, block_size, sections
+    from sy300_mcp.writes import chunks
+    for label, sec, _ in PATCH_BLOCKS:
+        size = block_size(sec)
+        pieces = chunks(label, size)
+        assert sum(n for _, n in pieces) == size and all(n <= 64 for _, n in pieces)
+        starts = {o for o, _ in pieces}
+        for p in sections()[sec]:
+            assert not any(p["offset"] < o < p["offset"] + p["size"] for o in starts), (label, p["name"])
+    assert 64 not in {o for o, _ in chunks("CTL", 960)}  # 62-65 = CTL1 Assign Target Max 3 stays whole
