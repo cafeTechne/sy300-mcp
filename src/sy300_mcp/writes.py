@@ -206,3 +206,28 @@ def set_usb_routing(dev, routing: str) -> dict:
         raise WriteGateError(f"Usb Audio Routing reads {got} after writing {r}")
     return {"usb_audio_routing": r, "verified": True}
 
+
+
+SWITCH_ROLES = {"CTL2": ("PATCH DOWN", "CTL2"), "CTL3": ("PATCH UP", "CTL3")}
+
+
+def set_switch_roles(dev, ctl2: str | None = None, ctl3: str | None = None) -> dict:
+    """Set what the [DOWN/CTL2] and [UP/CTL3] footswitches do (System CTL, stored): "PATCH DOWN" / "CTL2" and
+    "PATCH UP" / "CTL3" (Owner's Manual: MENU > CTL/EXP). As CTL2 / CTL3 they run each patch's CTL2 / CTL3 assigns;
+    patches then change by Program Change or the SELECT knob, and the tuner opens from the PAGE button (pressing both
+    switches no longer does). Each byte is read back."""
+    from sy300_mcp.transport import SWITCH_ROLE_ADDRESSES
+    out = {}
+    for (sw, want), addr in zip((("CTL2", ctl2), ("CTL3", ctl3)), SWITCH_ROLE_ADDRESSES):
+        if want is None:
+            continue
+        w = want.strip().upper()
+        if w not in SWITCH_ROLES[sw]:
+            raise WriteGateError(f"{sw}: one of {SWITCH_ROLES[sw]}")
+        v = SWITCH_ROLES[sw].index(w)
+        dev.t.write(build_dt1(MODEL_ID, addr, bytes([v]), DEVICE_ID))
+        got = dev.read((addr[0] << 21) | (addr[1] << 14) | (addr[2] << 7) | addr[3], 1)[0]
+        if got != v:
+            raise WriteGateError(f"{sw} switch role reads {got} after writing {w}")
+        out[sw] = w
+    return {**out, "verified": True}

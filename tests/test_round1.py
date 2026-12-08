@@ -67,6 +67,11 @@ def test_usb_routing_is_the_only_systemp_write():
     assert not write_allowed(build_dt1(MODEL, routing, b"\x04"))[0]                   # out of range
     assert not write_allowed(build_dt1(MODEL, routing, b"\x02\x00"))[0]               # more than the one byte
     assert not write_allowed(build_dt1(MODEL, bytes([0x30, 0x00, 0x00, 0x00]), b"\x00"))[0]  # SY-300 OFF/ON
+    for role in (bytes([0x10, 0x00, 0x08, 0x00]), bytes([0x10, 0x00, 0x08, 0x01])):   # footswitch roles
+        assert write_allowed(build_dt1(MODEL, role, b"\x01"))[0]
+        assert not write_allowed(build_dt1(MODEL, role, b"\x02"))[0]
+        assert not write_allowed(build_dt1(MODEL, role, b"\x01\x00"))[0]
+    assert not write_allowed(build_dt1(MODEL, bytes([0x10, 0x00, 0x08, 0x02]), b"\x00"))[0]  # Assign Hold Switch
 
 
 class FakeUnit:
