@@ -231,3 +231,19 @@ def set_switch_roles(dev, ctl2: str | None = None, ctl3: str | None = None) -> d
             raise WriteGateError(f"{sw} switch role reads {got} after writing {w}")
         out[sw] = w
     return {**out, "verified": True}
+
+
+def set_midi_receive(dev, channel: int, omni: bool = False) -> dict:
+    """Set the MIDI channel the unit obeys (System Common "MIDI Rx Channel", 1-16) and OMNI (on = every channel), and
+    read both back. With OMNI off the unit ignores messages meant for other gear on the same cable."""
+    from sy300_mcp.transport import MIDI_OMNI_ADDRESS, MIDI_RX_ADDRESS
+    if not 1 <= int(channel) <= 16:
+        raise WriteGateError("channel: 1-16")
+    out = {}
+    for addr, v, key in ((MIDI_RX_ADDRESS, int(channel) - 1, "rx_channel"), (MIDI_OMNI_ADDRESS, int(bool(omni)), "omni")):
+        dev.t.write(build_dt1(MODEL_ID, addr, bytes([v]), DEVICE_ID))
+        got = dev.read((addr[0] << 21) | (addr[1] << 14) | (addr[2] << 7) | addr[3], 1)[0]
+        if got != v:
+            raise WriteGateError(f"{key} reads {got} after writing {v}")
+        out[key] = int(channel) if key == "rx_channel" else ("ON" if omni else "OFF")
+    return {**out, "verified": True}

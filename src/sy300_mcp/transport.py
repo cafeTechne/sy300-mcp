@@ -63,6 +63,10 @@ USB_ROUTING_ADDRESS = bytes([0x30, 0x00, 0x00, 0x01])  # SYSTEMP Common "Usb Aud
 # System CTL "CTL2 Down Or CTL" / "CTL3 Up Or CTL" (0 = PATCH DOWN / UP, 1 = CTL2 / CTL3): the role of the two
 # footswitches, a stored System setting the owner may switch with writes.set_switch_roles
 SWITCH_ROLE_ADDRESSES = (bytes([0x10, 0x00, 0x08, 0x00]), bytes([0x10, 0x00, 0x08, 0x01]))
+# System Common "MIDI Rx Channel" (0-15 = CH.1-16) and "MIDI Omni Mode" (0-1): which MIDI channel the unit obeys,
+# a stored System setting the owner may set with writes.set_midi_receive
+MIDI_RX_ADDRESS = bytes([0x10, 0x00, 0x00, 0x27])
+MIDI_OMNI_ADDRESS = bytes([0x10, 0x00, 0x00, 0x28])
 
 
 def write_allowed(msg: bytes) -> tuple[bool, str]:
@@ -70,7 +74,8 @@ def write_allowed(msg: bytes) -> tuple[bool, str]:
     inside the temporary patch (20 00 xx xx) or User 1-99 (20 04 .. 23 0F). Never Setup; of SYSTEMP only the one
     byte "Usb Audio Routing" (30 00 00 01, value 0-3: a run-time setting the unit resets to STANDARD at power-on;
     RE-SYNTH lets a computer re-amp a dry take through a patch); of System only the two footswitch roles (10 00 08
-    00 / 01, value 0-1: PATCH DOWN / UP or CTL2 / CTL3), one byte each."""
+    00 / 01, value 0-1: PATCH DOWN / UP or CTL2 / CTL3) and the MIDI receive channel / omni mode (10 00 00 27: 0-15,
+    10 00 00 28: 0-1), one byte each."""
     if len(msg) < 15 or msg[0] != 0xF0 or msg[1] != 0x41 or msg[-1] != 0xF7:
         return False, "not a Roland SysEx message"
     if bytes(msg[3:7]) != bytes([0, 0, 0, 0x13]) or msg[7] != 0x12:
@@ -79,6 +84,11 @@ def write_allowed(msg: bytes) -> tuple[bool, str]:
         if len(msg) == 15 and msg[12] <= 3:
             return True, ""
         return False, "Usb Audio Routing takes exactly one byte, 0-3"
+    for addr, top in ((MIDI_RX_ADDRESS, 15), (MIDI_OMNI_ADDRESS, 1)):
+        if bytes(msg[8:12]) == addr:
+            if len(msg) == 15 and msg[12] <= top:
+                return True, ""
+            return False, f"this MIDI setting takes exactly one byte, 0-{top}"
     if bytes(msg[8:12]) in SWITCH_ROLE_ADDRESSES:
         if len(msg) == 15 and msg[12] <= 1:
             return True, ""

@@ -72,6 +72,10 @@ def test_usb_routing_is_the_only_systemp_write():
         assert not write_allowed(build_dt1(MODEL, role, b"\x02"))[0]
         assert not write_allowed(build_dt1(MODEL, role, b"\x01\x00"))[0]
     assert not write_allowed(build_dt1(MODEL, bytes([0x10, 0x00, 0x08, 0x02]), b"\x00"))[0]  # Assign Hold Switch
+    rx, omni = bytes([0x10, 0x00, 0x00, 0x27]), bytes([0x10, 0x00, 0x00, 0x28])          # MIDI receive
+    assert write_allowed(build_dt1(MODEL, rx, b"\x0f"))[0] and not write_allowed(build_dt1(MODEL, rx, b"\x10"))[0]
+    assert write_allowed(build_dt1(MODEL, omni, b"\x00"))[0] and not write_allowed(build_dt1(MODEL, omni, b"\x02"))[0]
+    assert not write_allowed(build_dt1(MODEL, bytes([0x10, 0x00, 0x00, 0x29]), b"\x00"))[0]  # Tx channel: not allowed
 
 
 class FakeUnit:

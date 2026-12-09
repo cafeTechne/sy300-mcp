@@ -105,7 +105,8 @@ presets P01-P70 are never written. SYSTEM settings are read and explained; chang
 STANDARD at every power-on): `writes.set_usb_routing(dev, "RE-SYNTH")` lets a computer play a dry guitar take
 through a patch and record the result (re-amping), and should be set back to STANDARD afterwards. The other is the
 role of the two footswitches (System CTL, stored): `writes.set_switch_roles(dev, ctl2="CTL2", ctl3="CTL3")` turns
-[DOWN/CTL2] [UP/CTL3] from patch down / up into CTL2 / CTL3, for a unit that changes patches by Program Change. One process owns the MIDI port at a time (an advisory lock in `/tmp`).
+[DOWN/CTL2] [UP/CTL3] from patch down / up into CTL2 / CTL3, for a unit that changes patches by Program Change.
+And the MIDI receive channel: `writes.set_midi_receive(dev, channel=2, omni=False)` (System, stored). One process owns the MIDI port at a time (an advisory lock in `/tmp`).
 
 **Back up first:** `sy300_backup()` saves all 99 user patches as raw blocks to
 `~/.local/share/sy300-mcp/backups/<time>/` (read-only on the unit). Restore one with
